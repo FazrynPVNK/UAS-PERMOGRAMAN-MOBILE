@@ -62,6 +62,7 @@ export default function ProductDetailAccessories() {
         price: product.price,
         quantity: 1,
         image: product.image,
+        stock: 25,
       });
 
       Toast.show({
@@ -123,7 +124,7 @@ export default function ProductDetailAccessories() {
           <TouchableOpacity
             style={styles.recommendCard}
             onPress={() =>
-              router.push(`../produk/produkdetailaccessories?id=${item.id}`)
+              router.push(`../produk/produkdetailacsecories?id=${item.id}`)
             }
           >
             <Image source={item.image} style={styles.recommendImage} />

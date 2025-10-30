@@ -62,6 +62,8 @@ export default function ProductDetailHoodie() {
         price: product.price,
         image: product.image,
         quantity: 1,
+        stock: 25,
+
       });
 
       // kurangi quantity di state lokal

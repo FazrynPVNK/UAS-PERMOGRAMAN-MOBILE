@@ -6,15 +6,18 @@ import {
   Image,
   TouchableOpacity,
   StyleSheet,
+  TextInput,
 } from "react-native";
 import Toast from "react-native-toast-message";
 import { useRouter } from "expo-router";
 import { useCartStore, CartItem } from "../useCartstore";
 
 export default function Cart() {
-  const { cart, removeFromCart, totalPrice, updateQuantity } = useCartStore();
+  const { cart, removeFromCart, totalPrice, updateQuantity, updateVariant } =
+    useCartStore();
   const router = useRouter();
 
+  // 🔹 Hapus item dari keranjang
   const handleRemove = (id: string) => {
     removeFromCart(id);
     Toast.show({
@@ -25,6 +28,7 @@ export default function Cart() {
     });
   };
 
+  // 🔹 Navigasi ke halaman checkout
   const handleGoToCheckout = () => {
     if (cart.length === 0) {
       Toast.show({
@@ -38,9 +42,10 @@ export default function Cart() {
     router.push("../checkout");
   };
 
+  // 🔹 Update quantity secara real-time
   const handleQuantityChange = (item: CartItem, change: number) => {
     const newQty = item.quantity + change;
-    if (newQty < 1) return; // minimum 1
+    if (newQty < 1) return;
     if (item.stock !== undefined && newQty > item.stock) {
       Toast.show({
         type: "error",
@@ -53,16 +58,95 @@ export default function Cart() {
     updateQuantity(item.id, newQty);
   };
 
+  // 🔹 Ganti varian (size, warna, catatan)
+  const handleVariantChange = (
+    id: string,
+    field: "size" | "warna" | "catatan",
+    value: string
+  ) => {
+    updateVariant(id, { [field]: value });
+  };
+
+  // 🔹 Fungsi bantu untuk cek apakah produk punya varian
+  const hasVariant = (name: string) => {
+    const lower = name.toLowerCase();
+    return lower.includes("t-shirt") || lower.includes("tee") || lower.includes("hoodie");
+  };
+
   const renderItem = ({ item }: { item: CartItem }) => (
     <View style={styles.itemContainer}>
       <Image source={item.image} style={styles.image} />
 
       <View style={styles.details}>
         <Text style={styles.name}>{item.name}</Text>
-        {item.variant && <Text style={styles.variant}>Varian: {item.variant}</Text>}
         <Text style={styles.price}>Rp {item.price.toLocaleString("id-ID")}</Text>
 
-        {/* Stok Badge */}
+        {/* 🔹 Varian hanya muncul untuk T-shirt & Hoodie */}
+        {hasVariant(item.name) && (
+          <>
+            {/* Warna */}
+            <View style={{ marginTop: 8 }}>
+              <Text style={styles.label}>Pilih Warna:</Text>
+              <View style={styles.colorOptions}>
+                {["Biru", "Putih", "Hitam", "Merah", "Kuning"].map((color) => (
+                  <TouchableOpacity
+                    key={color}
+                    style={[
+                      styles.colorButton,
+                      item.warna === color && styles.colorSelected,
+                    ]}
+                    onPress={() => handleVariantChange(item.id, "warna", color)}
+                  >
+                    <Text
+                      style={[
+                        styles.colorText,
+                        item.warna === color && styles.colorTextSelected,
+                      ]}
+                    >
+                      {color}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+
+            {/* Size */}
+            <View style={{ marginTop: 8 }}>
+              <Text style={styles.label}>Pilih Ukuran:</Text>
+              <View style={styles.colorOptions}>
+                {["S", "M", "L", "XL"].map((size) => (
+                  <TouchableOpacity
+                    key={size}
+                    style={[
+                      styles.colorButton,
+                      item.size === size && styles.colorSelected,
+                    ]}
+                    onPress={() => handleVariantChange(item.id, "size", size)}
+                  >
+                    <Text
+                      style={[
+                        styles.colorText,
+                        item.size === size && styles.colorTextSelected,
+                      ]}
+                    >
+                      {size}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+          </>
+        )}
+
+        {/* 🔹 Catatan pembeli */}
+        <TextInput
+          style={[styles.input, { height: 40 }]}
+          placeholder="Catatan pembeli (opsional)"
+          value={item.catatan || ""}
+          onChangeText={(text) => handleVariantChange(item.id, "catatan", text)}
+        />
+
+        {/* 🔹 Badge stok */}
         {item.stock !== undefined && (
           <View
             style={[
@@ -81,7 +165,7 @@ export default function Cart() {
           </View>
         )}
 
-        {/* Quantity Section */}
+        {/* 🔹 Quantity Section */}
         <View style={styles.quantityBox}>
           <TouchableOpacity
             style={[styles.qtyBtn, { backgroundColor: "#e0e0e0" }]}
@@ -118,7 +202,7 @@ export default function Cart() {
         }
       />
 
-      {/* Total & Checkout */}
+      {/* 🔹 Total & Checkout */}
       <View style={styles.totalContainer}>
         <Text style={styles.totalText}>
           Total: Rp {totalPrice().toLocaleString("id-ID")}
@@ -152,10 +236,34 @@ const styles = StyleSheet.create({
   image: { width: 85, height: 85, borderRadius: 12 },
   details: { flex: 1, marginLeft: 12 },
   name: { fontSize: 16, fontWeight: "bold", color: "#222" },
-  variant: { fontSize: 13, color: "#666", marginTop: 2 },
   price: { fontSize: 15, color: "#111", marginTop: 4, fontWeight: "600" },
 
-  // 🔹 Badge stok
+  // 🔹 Pilihan warna & size
+  label: { fontSize: 13, color: "#555", marginBottom: 4 },
+  colorOptions: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  colorButton: {
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    backgroundColor: "#fafafa",
+  },
+  colorSelected: { backgroundColor: "#000", borderColor: "#000" },
+  colorText: { color: "#333", fontSize: 13 },
+  colorTextSelected: { color: "#fff" },
+
+  input: {
+    borderWidth: 1,
+    borderColor: "#ddd",
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    marginTop: 8,
+    fontSize: 13,
+    backgroundColor: "#fafafa",
+  },
+
   stockBadge: {
     alignSelf: "flex-start",
     borderRadius: 8,
@@ -169,7 +277,6 @@ const styles = StyleSheet.create({
   stockTextOk: { color: "#555" },
   stockTextLow: { color: "#c0392b" },
 
-  // 🔹 Quantity section
   quantityBox: {
     flexDirection: "row",
     alignItems: "center",

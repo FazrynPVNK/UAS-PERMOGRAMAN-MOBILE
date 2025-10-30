@@ -56,6 +56,8 @@ export default function ProductDetailVinyl() {
       price: product.price,
       quantity: 1,
       image: product.image,
+      stock: 25,
+
     });
 
     // Kurangi stok lokal

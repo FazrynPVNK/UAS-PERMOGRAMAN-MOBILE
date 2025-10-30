@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Toast from "react-native-toast-message";
-import { useCartStore } from "../useCartstore"; // 🛒 penting
+import { useCartStore } from "../useCartstore"; // 🛒 store keranjang
 
 export default function ProductDetail() {
   const router = useRouter();
@@ -19,7 +19,7 @@ export default function ProductDetail() {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [showBack, setShowBack] = useState(false);
 
-  // ✅ id dari route bisa number/string — pastikan string agar cocok dengan data
+  // pastikan id string
   const productId = Array.isArray(id) ? id[0] : id?.toString();
 
   const products = [
@@ -30,7 +30,7 @@ export default function ProductDetail() {
       frontImage: require("../../assets/images/SRVBLACKTEE.png"),
       backImage: require("../../assets/images/SRVBLACKTEE.png"),
       description:
-        "Official Stevie Ray Vaughan merchandise. 100% cotton black T-shirt with premium vintage print and soft classic fit. Dibuat untuk para penggemar blues rock sejati.",
+        "Official Stevie Ray Vaughan merchandise. 100% cotton black T-shirt dengan premium vintage print dan soft classic fit.",
       sizes: ["S", "M", "L", "XL", "2XL"],
       quantity: 25,
     },
@@ -41,7 +41,7 @@ export default function ProductDetail() {
       frontImage: require("../../assets/images/TSBLACKTEE.png"),
       backImage: require("../../assets/images/TSBLACKTEE.png"),
       description:
-        "T-shirt eksklusif The Strokes dengan desain minimalis khas era 2000-an. Terbuat dari bahan lembut yang nyaman untuk gaya kasual harian.",
+        "T-shirt eksklusif The Strokes dengan desain minimalis khas era 2000-an.",
       sizes: ["S", "M", "L", "XL", "2XL"],
       quantity: 25,
     },
@@ -52,7 +52,7 @@ export default function ProductDetail() {
       frontImage: require("../../assets/images/LZBLACKTEE.png"),
       backImage: require("../../assets/images/LZBLACKTEE.png"),
       description:
-        "Kaos resmi Led Zeppelin berwarna hitam dengan cetakan simbolik klasik. Cocok untuk pecinta musik rock legendaris sepanjang masa.",
+        "Kaos resmi Led Zeppelin berwarna hitam dengan cetakan simbolik klasik.",
       sizes: ["S", "M", "L", "XL", "2XL"],
       quantity: 25,
     },
@@ -63,7 +63,7 @@ export default function ProductDetail() {
       frontImage: require("../../assets/images/PFTOURTEE.png"),
       backImage: require("../../assets/images/PFTOURTEE.png"),
       description:
-        "T-shirt eksklusif Pink Floyd bertema tur ‘The Dark Side of the Moon’. Bahan premium, desain futuristik dengan vibe psychedelic yang khas.",
+        "T-shirt Pink Floyd bertema tur ‘The Dark Side of the Moon’. Bahan premium, desain futuristik dan vibe psychedelic.",
       sizes: ["S", "M", "L", "XL", "2XL"],
       quantity: 25,
     },
@@ -74,7 +74,7 @@ export default function ProductDetail() {
       frontImage: require("../../assets/images/ACDCWHITETEE.png"),
       backImage: require("../../assets/images/ACDCWHITETEE.png"),
       description:
-        "Kaos putih ACDC dengan logo petir ikonik. Simple tapi powerful, cocok untuk tampil santai dengan energi rock n’ roll.",
+        "Kaos putih ACDC dengan logo petir ikonik. Simple tapi powerful.",
       sizes: ["S", "M", "L", "XL", "2XL"],
       quantity: 25,
     },
@@ -85,7 +85,7 @@ export default function ProductDetail() {
       frontImage: require("../../assets/images/TRSBLACKTEE.png"),
       backImage: require("../../assets/images/TRSBLACKTEE.png"),
       description:
-        "T-shirt klasik The Rolling Stones dengan logo ‘Tongue & Lips’ legendaris. Terbuat dari katun berkualitas tinggi dengan nuansa retro.",
+        "T-shirt klasik The Rolling Stones dengan logo ‘Tongue & Lips’ legendaris.",
       sizes: ["S", "M", "L", "XL", "2XL"],
       quantity: 25,
     },
@@ -96,7 +96,7 @@ export default function ProductDetail() {
       frontImage: require("../../assets/images/ACDCBLACKTEE.png"),
       backImage: require("../../assets/images/ACDCBLACKTEE.png"),
       description:
-        "Kaos hitam ACDC dengan desain petir bold. Didesain untuk pecinta musik keras yang ingin tampil energik dan berani.",
+        "Kaos hitam ACDC dengan desain petir bold. Didesain untuk pecinta musik keras.",
       sizes: ["S", "M", "L", "XL", "2XL"],
       quantity: 25,
     },
@@ -107,7 +107,7 @@ export default function ProductDetail() {
       frontImage: require("../../assets/images/DPBLACKTEE.png"),
       backImage: require("../../assets/images/DPBLACKTEE.png"),
       description:
-        "Kaos eksklusif Deep Purple dengan desain tur 1980-an. Bahan lembut, potongan modern, dan grafis yang menggugah nostalgia.",
+        "Kaos eksklusif Deep Purple dengan desain tur 1980-an. Bahan lembut dan grafis nostalgia.",
       sizes: ["S", "M", "L", "XL", "2XL"],
       quantity: 25,
     },
@@ -118,7 +118,7 @@ export default function ProductDetail() {
       frontImage: require("../../assets/images/TSPWHITETEE.png"),
       backImage: require("../../assets/images/TSPWHITETEE.png"),
       description:
-        "T-shirt The Smashing Pumpkins dengan desain minimal dan sentuhan grunge 90-an. Nyaman untuk dipakai di konser atau sehari-hari.",
+        "T-shirt The Smashing Pumpkins dengan desain grunge 90-an. Nyaman dipakai di konser.",
       sizes: ["S", "M", "L", "XL", "2XL"],
       quantity: 25,
     },
@@ -129,71 +129,13 @@ export default function ProductDetail() {
       frontImage: require("../../assets/images/QUEENBLACKTEE.png"),
       backImage: require("../../assets/images/QUEENBLACKTEE.png"),
       description:
-        "Kaos hitam Queen bergaya klasik dengan logo band megah. Terinspirasi dari era ‘Bohemian Rhapsody’. Must-have untuk fans sejati.",
-      sizes: ["S", "M", "L", "XL", "2XL"],
-      quantity: 25,
-    },
-    {
-      id: "111",
-      name: "Kiss Vintage Tee",
-      price: 120000,
-      frontImage: require("../../assets/images/KISSTOURTEE.png"),
-      backImage: require("../../assets/images/KISSTOURTEE.png"),
-      description:
-        "Kaos vintage KISS dengan desain tur jadul dan efek faded print. Membawa semangat glam rock ke gaya kasualmu.",
-      sizes: ["S", "M", "L", "XL", "2XL"],
-      quantity: 25,
-    },
-    {
-      id: "112",
-      name: "Jimi Hendrix Black Tee",
-      price: 300000,
-      frontImage: require("../../assets/images/JHBLACKTEE.png"),
-      backImage: require("../../assets/images/JHBLACKTEE.png"),
-      description:
-        "T-shirt resmi Jimi Hendrix dengan ilustrasi artistik khas psychedelic. Dibuat untuk menghormati sang legenda gitar dunia.",
-      sizes: ["S", "M", "L", "XL", "2XL"],
-      quantity: 25,
-    },
-    {
-      id: "113",
-      name: "Bon Jovi Tour Tee",
-      price: 250000,
-      frontImage: require("../../assets/images/BJTOURTEE.png"),
-      backImage: require("../../assets/images/BJTOURTEE.png"),
-      description:
-        "Kaos Bon Jovi edisi tur dengan cetakan grafis penuh warna. Ideal untuk menemani kamu saat road trip atau konser live.",
-      sizes: ["S", "M", "L", "XL", "2XL"],
-      quantity: 25,
-    },
-    {
-      id: "114",
-      name: "Nirvana Black Tee",
-      price: 300000,
-      frontImage: require("../../assets/images/NVBLACKTEE.png"),
-      backImage: require("../../assets/images/NVBLACKTEE.png"),
-      description:
-        "Kaos Nirvana dengan logo senyum ikonik. Hadir dalam bahan lembut dan potongan modern untuk penggemar grunge sejati.",
-      sizes: ["S", "M", "L", "XL", "2XL"],
-      quantity: 25,
-    },
-    {
-      id: "115",
-      name: "Queen Tour Tee",
-      price: 275000,
-      frontImage: require("../../assets/images/QUEENBLACKTEE.png"),
-      backImage: require("../../assets/images/QUEENBLACKTEE.png"),
-      description:
-        "Kaos tur resmi Queen dengan gaya bold dan elegan. Cocok untuk menemani aktivitas santai atau tampil di acara musik.",
+        "Kaos hitam Queen bergaya klasik dengan logo band megah.",
       sizes: ["S", "M", "L", "XL", "2XL"],
       quantity: 25,
     },
   ];
 
-  // ✅ Cari produk
   const product = products.find((p) => p.id === productId);
-
-  // ✅ Simpan stok sementara (tidak ubah database)
   const [stock, setStock] = useState(product?.quantity || 0);
 
   if (!product) {
@@ -227,15 +169,16 @@ export default function ProductDetail() {
       return;
     }
 
+    // ✅ Tambahkan stock di sini biar sesuai dengan tipe CartItem
     addToCart({
       id: product.id,
       name: `${product.name} - ${selectedSize}`,
       price: product.price,
       quantity: 1,
+      stock: stock, // tambahkan ini untuk hilangkan error TS2345
       image: product.frontImage,
     });
 
-    // ✅ Kurangi stok lokal (tidak ubah database)
     setStock((prev) => prev - 1);
 
     Toast.show({
@@ -274,7 +217,7 @@ export default function ProductDetail() {
       <Text style={styles.price}>
         IDR {product.price.toLocaleString("id-ID")}
       </Text>
-      <Text style={styles.stock}>
+      <Text style={styles.stockText}>
         Stok: {stock > 0 ? stock : "Habis"}
       </Text>
 
@@ -358,7 +301,7 @@ const styles = StyleSheet.create({
   thumbActive: { borderColor: "#000" },
   title: { fontSize: 20, fontWeight: "600", marginTop: 12, textAlign: "center" },
   price: { fontSize: 18, color: "#222", marginTop: 4, textAlign: "center" },
-  stock: { fontSize: 13, color: "#888", textAlign: "center", marginTop: 2 },
+  stockText: { fontSize: 13, color: "#888", textAlign: "center", marginTop: 2 },
   sectionTitle: {
     fontSize: 16,
     fontWeight: "600",

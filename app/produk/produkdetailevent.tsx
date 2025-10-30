@@ -125,6 +125,8 @@ export default function ProductDetailEvent() {
         price: product.price,
         image: product.image,
         quantity: 1,
+                stock: 25,
+
       });
 
       // Kurangi quantity di tampilan lokal (bukan database)

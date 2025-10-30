@@ -57,7 +57,7 @@ export default function Payment() {
       });
 
       clearCart();
-      router.push("../kategori/tshirt");
+      router.replace("/(tabs)");
     }, 2000);
   };
 
