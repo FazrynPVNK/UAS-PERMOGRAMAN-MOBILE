@@ -41,7 +41,7 @@ export default function BandCategory() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#fff", padding: 10 },
-  title: { fontSize: 22, fontWeight: "bold", marginVertical: 10 },
+  title: { fontSize: 22, fontWeight: "bold", marginVertical: 10, alignSelf: "center", },
   card: {
     flex: 1,
     margin: 8,

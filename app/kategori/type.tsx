@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { featured, onSale } from "../produk/dataproduk";
+import { featured, onSale } from "../dataproduk";
 
 export default function KategoriDetail() {
   const router = useRouter();

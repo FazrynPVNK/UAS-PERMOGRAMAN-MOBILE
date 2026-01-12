@@ -1,0 +1,5 @@
+{
+  "logLevel": "debug",
+  "trackAirbridgeDeeplinkOnlyEnabled": true,
+  "isHandleAirbridgeDeeplinkOnly": true
+}
